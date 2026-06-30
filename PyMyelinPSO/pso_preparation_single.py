@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum fŸr Umweltforschung GmbH - UFZ
+# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum fï¿½r Umweltforschung GmbH - UFZ
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Authors:
@@ -101,7 +101,7 @@ class PSOpreparation_SI(PSOclass):
                 self.masks     = mask_dummy.get_fdata()
                 self.masks_raw = copy.deepcopy(self.masks)
                 self.mask_roi  = self.config.source.mask.seg
-                self.mask_roi  = [x - 1 for x in self.mask_roi]
+                # self.mask_roi  = [x - 1 for x in self.mask_roi]
                 
                 self.masks = ((self.masks >= np.min(self.mask_roi)) &
                               (self.masks <= np.max(self.mask_roi))).astype(int)
@@ -278,11 +278,11 @@ class PSOpreparation_SI(PSOclass):
             filt_data = np.empty(data_CT2S.shape, dtype=np.complex128)
             self.nifti_affine_CT2S = img_nifti.affine
             
-            for i in range(0,24):
-                factor = 1.0                             # phase values in radiants
-                if np.max(data_CT2S[:,:,i])>1000.0:      # assume unprocessed phase from dicom => -4096 < phase < 4096
-                    factor             = np.pi/4096.0
-                    filt_data[:,:,i,:] = data_T2S[:,:,i]*np.exp(1j*data_CT2S[:,:,i]*factor)
+            factor = 1.0                           # phase values in radiants
+            if np.max(abs(data_CT2S))>1000.0:      # assume unprocessed phase from dicom => -4096 < phase < 4096
+                factor = np.pi/4096.0
+            for i in range(data_CT2S.shape[2]):
+                filt_data[:,:,i,:] = data_T2S[:,:,i]*np.exp(1j*data_CT2S[:,:,i]*factor)
                 
             if self.norm_max == True:
                 max_val = np.max(np.abs(filt_data), axis=3, keepdims=True)

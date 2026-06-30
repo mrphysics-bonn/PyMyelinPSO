@@ -90,7 +90,7 @@ class signal_models():
         if step == 0:
             self.epg.SetParameters(1.0, T1, T2, te/2)
             self.epg.Equilibrium()
-            sat_loops = 4                        # number of T1 saturation loops
+            sat_loops = 10                        # number of T1 saturation loops
             for n in range(sat_loops):
                 self.epg.Step(alpha, 0 )           # excitation
                 for m in range(etl):             # ETL loop
@@ -219,7 +219,7 @@ class mwf_data():
         # complex T2star data: assuming dicom phase range [-4096,-4096] which corresponds to [-pi,pi]
         try:
              factor = 1.0                          # phase values in radiants
-             if np.max(self.slice['CT2S'])>1000.0: # assume unprocessed phase from dicom => -4096 < phase < 4096
+             if np.max(abs(self.slice['CT2S']))>1000.0: # assume unprocessed phase from dicom => -4096 < phase < 4096
                     factor = np.pi/4096.0
              self.slice['CT2S'] = self.slice['T2S']*np.exp(1j*self.slice['CT2S']*factor)     
         except:
