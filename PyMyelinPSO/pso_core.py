@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum fŸr Umweltforschung GmbH - UFZ
+# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum fï¿½r Umweltforschung GmbH - UFZ
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Authors:
@@ -482,7 +482,7 @@ class ParticleSwarmOptimizer(PM):
                 self.syn_decay['T1'] = mat1_array + mat2_array
                 
                 if self.norm_max:
-                    max_val = np.max(self.syn_decay['T1'], axis=1, keepdims=True)
+                    max_val = np.linalg.norm(self.syn_decay['T1'], axis=1, keepdims=True)
                     self.syn_decay['T1'] = self.syn_decay['T1']/max_val      
                         
             if self.inv_T2:
@@ -523,7 +523,7 @@ class ParticleSwarmOptimizer(PM):
                 self.syn_decay['T2'] = mat1_array + mat2_array
                 
                 if self.norm_max:
-                    max_val = np.max(self.syn_decay['T2'], axis=1, keepdims=True)
+                    max_val = np.linalg.norm(self.syn_decay['T2'], axis=1, keepdims=True)
                     self.syn_decay['T2'] = self.syn_decay['T2']/max_val                
 
             if self.inv_T2S:
@@ -566,7 +566,7 @@ class ParticleSwarmOptimizer(PM):
                     self.syn_decay['T2S'] = mat1_array + mat2_array
                     
                     if self.norm_max:
-                        max_val = np.max(self.syn_decay['T2S'], axis=1, keepdims=True)
+                        max_val = np.linalg.norm(self.syn_decay['T2S'], axis=1, keepdims=True)
                         self.syn_decay['T2S'] = self.syn_decay['T2S']/max_val
                 
                 else:
@@ -589,7 +589,7 @@ class ParticleSwarmOptimizer(PM):
                                                                    n_comp    = self.n_comp)
                     
                     if self.norm_max:
-                        max_val = np.max(np.abs(self.syn_decay['T2S']), axis=1, keepdims=True)
+                        max_val = np.linalg.norm(np.abs(self.syn_decay['T2S']), axis=1, keepdims=True)
                         max_val[max_val == 0] = 1
                         self.syn_decay['T2S'] = self.syn_decay['T2S'] / max_val
 
@@ -639,7 +639,7 @@ class ParticleSwarmOptimizer(PM):
                 self.syn_decay['T1'] = mat1_array + mat2_array + mat3_array               
             
                 if self.norm_max:
-                    max_val = np.max(self.syn_decay['T1'], axis=1, keepdims=True)
+                    max_val = np.linalg.norm(self.syn_decay['T1'], axis=1, keepdims=True)
                     self.syn_decay['T1'] = self.syn_decay['T1']/max_val
                                                         
             if self.inv_T2:
@@ -686,7 +686,7 @@ class ParticleSwarmOptimizer(PM):
                 self.syn_decay['T2'] = mat1_array + mat2_array + mat3_array               
             
                 if self.norm_max:
-                    max_val = np.max(self.syn_decay['T2'], axis=1, keepdims=True)
+                    max_val = np.linalg.norm(self.syn_decay['T2'], axis=1, keepdims=True)
                     self.syn_decay['T2'] = self.syn_decay['T2']/max_val
                                                         
             if self.inv_T2S:
@@ -735,7 +735,7 @@ class ParticleSwarmOptimizer(PM):
                     self.syn_decay['T2S'] = mat1_array + mat2_array + mat3_array
                     
                     if self.norm_max:
-                        max_val = np.max(self.syn_decay['T2S'], axis=1, keepdims=True)
+                        max_val = np.linalg.norm(self.syn_decay['T2S'], axis=1, keepdims=True)
                         self.syn_decay['T2S'] = self.syn_decay['T2S']/max_val
                 
                 else:
@@ -748,7 +748,7 @@ class ParticleSwarmOptimizer(PM):
                                                                    n_comp    = self.n_comp)
                     
                     if self.norm_max:
-                        max_val = np.max(np.abs(self.syn_decay['T2S']), axis=1, keepdims=True)
+                        max_val = np.linalg.norm(np.abs(self.syn_decay['T2S']), axis=1, keepdims=True)
                         max_val[max_val == 0] = 1
                         self.syn_decay['T2S'] = self.syn_decay['T2S'] / max_val                    
                         

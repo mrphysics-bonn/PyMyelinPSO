@@ -246,7 +246,7 @@ class PSOpreparation_SI(PSOclass):
             self.nifti_affine_T2 = img_nifti.affine
 
             if self.norm_max == True:
-                max_val = np.max(data_T2, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_T2, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T2'] = data_T2 / max_val
             else:
@@ -259,7 +259,7 @@ class PSOpreparation_SI(PSOclass):
             self.nifti_affine_T2S = img_nifti.affine
                 
             if self.norm_max == True:
-                max_val = np.max(data_T2S, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_T2S, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1                
                 self.obs_data['T2S'] = data_T2S / max_val            
             else:
@@ -285,7 +285,7 @@ class PSOpreparation_SI(PSOclass):
                 filt_data[:,:,i,:] = data_T2S[:,:,i]*np.exp(1j*data_CT2S[:,:,i]*factor)
                 
             if self.norm_max == True:
-                max_val = np.max(np.abs(filt_data), axis=3, keepdims=True)
+                max_val = np.linalg.norm(np.abs(filt_data), axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T2S' ] = filt_data / max_val
             else:
@@ -298,7 +298,7 @@ class PSOpreparation_SI(PSOclass):
             self.nifti_affine_T1 = img_nifti.affine
                 
             if self.norm_max == True:
-                max_val = np.max(data_T1, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_T1, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T1'] = data_T1 / max_val
             else:
@@ -415,12 +415,12 @@ class PSOpreparation_SI(PSOclass):
                     
                 # normalize measurement data
                 if self.config.source.data.norm_max == True and cpx == False:
-                    max_val = np.max(self.root_mwf.data.slice[sig], axis=2, keepdims=True)
+                    max_val = np.linalg.norm(self.root_mwf.data.slice[sig], axis=2, keepdims=True)
                     max_val[max_val == 0] = 1
                     self.obs_data[sig]    = self.root_mwf.data.slice[sig]/max_val
                 
                 elif self.config.source.data.norm_max == True and cpx == True:
-                    max_val = np.max(np.abs(self.root_mwf.data.slice['T2S']), axis=2, keepdims=True)
+                    max_val = np.linalg.norm(np.abs(self.root_mwf.data.slice['T2S']), axis=2, keepdims=True)
                     max_val[max_val == 0] = 1
                     self.obs_data['T2S' ] = self.obs_data['T2S' ]/max_val
     

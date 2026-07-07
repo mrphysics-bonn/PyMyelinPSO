@@ -246,7 +246,7 @@ class PSOpreparation_JI(PSOclass):
             self.nifti_affine_T2 = img_nifti.affine
 
             if self.norm_max == True:
-                max_val = np.max(data_t2, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_t2, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T2'] = data_t2 / max_val
             else:
@@ -259,7 +259,7 @@ class PSOpreparation_JI(PSOclass):
             self.nifti_affine_T2S = img_nifti.affine
             
             if self.norm_max == True:
-                max_val = np.max(data_t2s, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_t2s, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1                
                 self.obs_data['T2S'] = data_t2s / max_val            
             else:
@@ -285,7 +285,7 @@ class PSOpreparation_JI(PSOclass):
                 filt_data[:,:,i,:] = data_T2S[:,:,i]*np.exp(1j*data_CT2S[:,:,i]*factor)
                 
             if self.norm_max == True:
-                max_val = np.max(np.abs(filt_data), axis=3, keepdims=True)
+                max_val = np.linalg.norm(np.abs(filt_data), axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T2S' ] = filt_data / max_val
             else:
@@ -298,7 +298,7 @@ class PSOpreparation_JI(PSOclass):
             self.nifti_affine_T1 = img_nifti.affine
                 
             if self.norm_max == True:
-                max_val = np.max(data_t1, axis=3, keepdims=True)
+                max_val = np.linalg.norm(data_t1, axis=3, keepdims=True)
                 max_val[max_val == 0] = 1
                 self.obs_data['T1'] = data_t1 / max_val
             else:
@@ -426,7 +426,7 @@ class PSOpreparation_JI(PSOclass):
                         num  = self.root_mwf.data.slice[sig]
                         base = num
                 
-                    max_val = np.max(base, axis=2, keepdims=True)
+                    max_val = np.linalg.norm(base, axis=2, keepdims=True)
                     max_val[max_val == 0] = 1
                     self.obs_data[sig] = num / max_val                         
                     
