@@ -294,7 +294,7 @@ class PSOPlotter():
                          bbox=dict(facecolor='white', alpha=0.8, edgecolor='none', pad=1))
         
         ax.axis('off')
-        ax.set_title(f'Subject 1: Degibbsed ({pso_class.n_pso_cycles} runs)', fontsize=9, pad=4)
+        ax.set_title(f'Subject 1: Degibbsed & Denoised ({pso_class.n_pso_cycles} runs)', fontsize=9, pad=4)
         ax.set_xticks([0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35])
         ax.set_xticklabels(['0.0', '0.05', '0.1', '0.15', '0.2', '0.25', '0.3', '0.35'], fontsize=1)
         

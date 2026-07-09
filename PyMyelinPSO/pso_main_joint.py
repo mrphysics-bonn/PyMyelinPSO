@@ -304,6 +304,8 @@ def run_pso_on_config(config_input: str, config_type: str, save_results=True):
     pre_analysis.calculate_sys_param(slice_calc=_slice_calc)  
     sys_param    = pre_analysis.sys_param
     _signal_src  = pre_analysis.data_source
+
+    print(f'sigma m2: {pre_analysis.T2S.TwoComponentParams.m2}')
     
 ###############################################################################    
 ### (b.1) Parallelized calculation of MWF for one slice and with n PSO cycles

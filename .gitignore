@@ -1,3 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum für Umweltforschung GmbH - UFZ
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+### !!! NOTE DEVELOPER: adjust this gitignore for the content is in latest TAG-RELEASE: 
+###                     https://github.com/mrphysics-bonn/PyMyelinPSO
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -27,6 +33,7 @@ dist/
 segmentation/
 local\ search/
 PyMyelinPSO/visualization/
+PyMyelinPSO/archive/
 magma_paper/
 
 # Scripts & Files

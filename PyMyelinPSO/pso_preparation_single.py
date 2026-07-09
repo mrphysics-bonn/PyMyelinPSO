@@ -171,11 +171,10 @@ class PSOpreparation_SI(PSOclass):
                                             T2max   = self.Inv.T2_max,        # 200  | sego  200
                                             nT2     = self.Inv.mod_space,     # 1000 | sego: 1000
                                             T1      = self.Inv.T2_T1,         # 1000 | sego: 1000
-                                            verbose = False)
-            
+                                            verbose = False)            
             
             elif self.data_type == 'atlas':
-                self.root_mwf.prep_t2_model(te      = 6.6,                    # 6.6  | sego: 6.0
+                self.root_mwf.prep_t2_model(te      = 6.0,                    # 6.6  | sego: 6.0
                                             tr      = 2000,                   # 900  | sego: 2000
                                             etl     = self.Inv.n_echoes_T2,   # 24   | sego: 24
                                             alpha   = 90,                     # 70   | sego: 90
@@ -397,22 +396,24 @@ class PSOpreparation_SI(PSOclass):
                                              SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[0]), dstdv=np.array(widths[0]),
                                              x    = 120, y = 115, complex_T2S = False, phases=phases, verbose=False)
                 
-                if self.inv_T2 == True:
+                if self.inv_T2 == True:               
                     self.masks['T2']  = self.root_mwf.prep_synthetic_data(data_path = data_path,
                                              axis = axis, slice_num = i, signal_type = 'T2', mwf_thresh = mwf_thresh,
-                                             SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[1]), dstdv=np.array(widths[1]),
+                                             SNR  = [snr, snr_type], seed = seed+1,  dmean = np.array(means[1]), dstdv=np.array(widths[1]),
                                              x    = 120, y = 115, complex_T2S = False, phases=phases, verbose=False)
     
                 if self.inv_T2S == True:
                     self.masks['T2S'] = self.root_mwf.prep_synthetic_data(data_path = data_path,
                                              axis = axis, slice_num = i, signal_type = 'T2S', mwf_thresh = mwf_thresh,
-                                             SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[2]), dstdv=np.array(widths[2]), 
+                                             SNR  = [snr, snr_type], seed = seed+2,  dmean = np.array(means[2]), dstdv=np.array(widths[2]), 
                                              x    = 120, y = 115, complex_T2S = cpx, phases=phases, verbose=False)
                     
                     if cpx == True:                        
                         self.obs_data['T2S'] = self.root_mwf.data.slice['CT2S'].astype(np.complex128, copy=False)                        
                         self.obs_data['TE']  = self.root_mwf.tsig['T2S']
-                    
+                
+                #print(sig, self.root_mwf.data.slice[sig][101,101])
+                
                 # normalize measurement data
                 if self.config.source.data.norm_max == True and cpx == False:
                     max_val = np.max(self.root_mwf.data.slice[sig], axis=2, keepdims=True)
@@ -427,6 +428,8 @@ class PSOpreparation_SI(PSOclass):
                 elif self.config.source.data.norm_max == False and cpx == False:
                     self.obs_data[sig] = self.root_mwf.data.slice[sig]
                 
+                #print(sig, self.obs_data[sig][101,101])
+                    
                 self.sys_param[f'{i:02}'] = {f'{sig}_MATRIX': self.root_mwf.sm[sig],
                                              'B1_DATA':       self.root_mwf.data.slice['B1'],
                                              'B1_GRID':       self.root_mwf.b1_grid,

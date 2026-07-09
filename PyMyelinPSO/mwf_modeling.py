@@ -411,6 +411,9 @@ class mwf_analysis():
                             SNR=[500.0, 0], seed=5, nprocs=8, dmean=[], dstdv=[], 
                             x=0, y=0, complex_T2S=False, phases=[0,0,0], verbose=True):
         
+        # randoms
+        if SNR[1] == 1: np.random.seed(seed)
+        
         # default values: mean and standard deviation of 2 Gaussian peaks for synthetic signals
         dist_mean      = {'T2': [20, 80], 'T2S': [10, 40]}
         dist_stdv      = {'T2': [10, 10], 'T2S':  [8, 8]}
@@ -498,15 +501,12 @@ class mwf_analysis():
             for j in range(n2):
                 if msk[i, j] > 0:
                     if seed > 0.0 and SNR[1] == 0:
-                        print('SNR correlated')
                         np.random.seed(seed)
                         
                     fast_component, slow_component = distribution(mwf[i, j])
                     A = self.sm[signal_type]
                     
                     if complex_T2S and signal_type=='T2S':
-                        
-                        # np.random.seed(0)
                         
                         fast_decay = self.integrate_distribution(
                             A[:, :, 0], fast_component, 'T2S')
@@ -542,12 +542,11 @@ class mwf_analysis():
                         signal = np.dot(A[:, :, 0], d)
                         
                         if SNR[0] != 0:
-                            # np.random.seed(0)
                             signal += np.random.normal(loc=0, scale=np.abs(
                                 signal[0]) / SNR[0], size=np.shape(signal))
                             
                         data[i, j, :] = np.abs(signal)
-
+        
         if pymp_found:
             with pymp.Parallel(nprocs) as p:
                 for i in p.range(0, n1):

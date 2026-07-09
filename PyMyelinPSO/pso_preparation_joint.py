@@ -384,7 +384,7 @@ class PSOpreparation_JI(PSOclass):
             phases     = config.T2S.phase
             
             for i in range(slice_calc[0], slice_calc[-1]):
-                
+
                 self.masks = {'T1':[],'T2':[],'T2S':[]}
                 
                 self.access_mwf_analysis()
@@ -396,16 +396,16 @@ class PSOpreparation_JI(PSOclass):
                                              SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[0]), dstdv=np.array(widths[0]),
                                              x    = 120, y = 115, complex_T2S = False, phases=phases, verbose=False)
 
-                if self.inv_T2 == True:
+                if self.inv_T2 == True:                    
                     self.masks['T2']  = self.root_mwf.prep_synthetic_data(data_path = data_path,
                                              axis = axis, slice_num = i, signal_type = 'T2', mwf_thresh = mwf_thresh,
-                                             SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[1]), dstdv=np.array(widths[1]),
+                                             SNR  = [snr, snr_type], seed = seed+1,  dmean = np.array(means[1]), dstdv=np.array(widths[1]),
                                              x    = 120, y = 115, complex_T2S = False, phases=phases, verbose=False)
     
                 if self.inv_T2S == True:
                     self.masks['T2S'] = self.root_mwf.prep_synthetic_data(data_path = data_path,
                                              axis = axis, slice_num = i, signal_type = 'T2S', mwf_thresh = mwf_thresh,
-                                             SNR  = [snr, snr_type], seed = seed,  dmean = np.array(means[2]), dstdv=np.array(widths[2]), 
+                                             SNR  = [snr, snr_type], seed = seed+2,  dmean = np.array(means[2]), dstdv=np.array(widths[2]), 
                                              x    = 120, y = 115, complex_T2S = cpx, phases=phases, verbose=False)
                     
                     if cpx == True:
@@ -414,6 +414,8 @@ class PSOpreparation_JI(PSOclass):
                 
                 # normalize measurement data to max value
                 for sig in self.decay_types:                
+                    
+                    #print(sig, self.root_mwf.data.slice[sig][101,101])
                     
                     if not self.config.source.data.norm_max and not cpx:
                         self.obs_data[sig] = self.root_mwf.data.slice[sig]
@@ -428,7 +430,9 @@ class PSOpreparation_JI(PSOclass):
                 
                     max_val = np.max(base, axis=2, keepdims=True)
                     max_val[max_val == 0] = 1
-                    self.obs_data[sig] = num / max_val                         
+                    self.obs_data[sig] = num / max_val      
+                    
+                    #print(sig, self.obs_data[sig][101,101])
                     
                 self.sys_param[f'{i:02}'] = {**{f'{sig}_MATRIX':  self.root_mwf.sm[sig]   for sig in self.decay_types},
                                              **{f'{sig}_MASK':    self.masks[sig][:,:,0] for sig in self.decay_types},
@@ -436,7 +440,7 @@ class PSOpreparation_JI(PSOclass):
                                              'B1_DATA':           self.root_mwf.data.slice['B1'],
                                              'CT2S_TE':           self.root_mwf.tsig['T2S'],
                                              'MeasData':          {sig: self.obs_data[sig] for sig in self.decay_types}}
-        
+                
         # execute class methods: preparing PSO constants
         if self.verbose:
             print('\nCalculating PSO system constants ...')       
