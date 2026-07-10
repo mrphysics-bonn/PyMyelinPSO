@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum für Umweltforschung GmbH - UFZ
 # SPDX-FileCopyrightText: 2026 German Center for Neurodegenerative Diseases - DZNE
+# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum für Umweltforschung GmbH - UFZ
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Authors:
-#   Tony Stoecker (German Centre for Neurodegenerative Diseases - DZNE)
+#   Tony Stöcker (German Centre for Neurodegenerative Diseases - DZNE)
 #   Ségolène Dega (Helmholtz Centre for Environmental Research - UFZ)
 #
-# This file is part of the PyMyelinPSO software.
+# This file is part of PyMyelinPSO.
 # See the LICENSE file in the project root for full license information.
 
 """
@@ -382,7 +382,7 @@ class mwf_analysis():
         b1_max = np.nanmax(b1_msk)
 
         # Calculate b1_grid only for T2 to avoid changes from T2S values in JI applications
-        # → prevents unintended modifications of the T2 matrix through inheritance        
+        # â†’ prevents unintended modifications of the T2 matrix through inheritance        
         if signal_type == 'T2':
             self.b1_grid = np.linspace(b1_min, b1_max, N_b1_grid)        
 
@@ -408,7 +408,7 @@ class mwf_analysis():
             print('min , max FA scaling = (%6.4f, %6.4f)' % (b1_min, b1_max))
 
     def prep_synthetic_data(self, data_path, axis, slice_num, signal_type, mwf_thresh=0.025, 
-                            SNR=500.0, seed=5, nprocs=8, dmean=[], dstdv=[], 
+                            SNR=[500.0, 0], seed=5, nprocs=8, dmean=[], dstdv=[], 
                             x=0, y=0, complex_T2S=False, phases=[0,0,0], verbose=True):
         
         # default values: mean and standard deviation of 2 Gaussian peaks for synthetic signals
@@ -428,9 +428,6 @@ class mwf_analysis():
         self.data.slice_num = slice_num
 
         mwf_mean = nib.load(data_path)
-        # mwf_mean = nib.load('F:/JIMM2/MWF_invivo/Python_V.2.0.0_alpha/local search/sego_local_search/Atlas_Mean.nii')
-        # mwf_mean            = nib.load(os.path.join(
-        #                                os.path.dirname(__file__), 'Atlas_Mean.nii.gz'))
         
         # slicing => x[:,:,slice_num] = x[a,a,s] or x[:,slice_num,:] = x[a,s,a]
         # np.squeeze helps to reduce unnecessary dimensions
@@ -490,22 +487,20 @@ class mwf_analysis():
             data_complex = np.zeros((n1, n2, len(self.tsig[signal_type])))
         else:
             data = np.zeros((n1, n2, len(self.tsig[signal_type])))
-            # if complex_T2S and signal_type=='T2S':
             data_complex = np.zeros((n1, n2, len(self.tsig[signal_type])))    
             progress = np.zeros((1,))
 
         def inner_loop(i):
             for j in range(n2):
                 if msk[i, j] > 0:
-                    if seed > 0.0:
+                    if seed > 0.0 and SNR[1] == 0:
+                        print('SNR correlated')
                         np.random.seed(seed)
                         
                     fast_component, slow_component = distribution(mwf[i, j])
                     A = self.sm[signal_type]
                     
                     if complex_T2S and signal_type=='T2S':
-                        
-                        # np.random.seed(0)
                         
                         fast_decay = self.integrate_distribution(
                             A[:, :, 0], fast_component, 'T2S')
@@ -527,11 +522,11 @@ class mwf_analysis():
                         signal_real = np.real(signal)
                         signal_imag = np.imag(signal)
                         
-                        if SNR != 0:
+                        if SNR[0] != 0:
                             signal_real += np.random.normal(loc=0, scale=np.abs(
-                                signal_real[0]) / SNR, size=np.shape(signal_real))
+                                signal_real[0]) / SNR[0], size=np.shape(signal_real))
                             signal_imag += np.random.normal(loc=0, scale=np.abs(
-                                signal_imag[0]) / SNR, size=np.shape(signal_imag))
+                                signal_imag[0]) / SNR[0], size=np.shape(signal_imag))
 
                         signal = signal_real + signal_imag*1j
                         data[i, j, :] = np.abs(signal)
@@ -540,10 +535,9 @@ class mwf_analysis():
                         d = np.add(fast_component, slow_component)
                         signal = np.dot(A[:, :, 0], d)
                         
-                        if SNR != 0:
-                            # np.random.seed(0)
+                        if SNR[0] != 0:
                             signal += np.random.normal(loc=0, scale=np.abs(
-                                signal[0]) / SNR, size=np.shape(signal))
+                                signal[0]) / SNR[0], size=np.shape(signal))
                             
                         data[i, j, :] = np.abs(signal)
 

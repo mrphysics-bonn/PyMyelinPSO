@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum f�r Umweltforschung GmbH - UFZ
+# SPDX-FileCopyrightText: 2026 Helmholtz-Zentrum für Umweltforschung GmbH - UFZ
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Authors:
 #   Martin Kobe (Helmholtz Centre for Environmental Research - UFZ)
-#   Segolene Dega (Helmholtz Centre for Environmental Research - UFZ)
+#   Ségolène Dega (Helmholtz Centre for Environmental Research - UFZ)
 #
 # This file is part of PyMyelinPSO.
 # See the LICENSE file in the project root for license information.
@@ -83,7 +83,7 @@ def mask_shape_combo(binary_array: np.array, comparison_array: np.array, i=0, tr
         img.set_data(binary_array)
         plt.draw()
 
-    # Rechteck löscht Maske (setzt nur auf 0)
+    # Rechteck lÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶scht Maske (setzt nur auf 0)
     def onselect(eclick, erelease):
         if eclick.xdata is None or erelease.xdata is None:
             return
@@ -149,7 +149,7 @@ def mask_shape_rectangle(binary_array: np.array, comparison_array: np.array, i=0
         x1, y1 = int(eclick.xdata), int(eclick.ydata)
         x2, y2 = int(erelease.xdata), int(erelease.ydata)
         
-        # Bereich auswählen und auf 0 setzen
+        # Bereich auswÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlen und auf 0 setzen
         # binary_array[min(y1, y2):max(y1, y2)+1, min(x1, x2):max(x2, x2)+1] = 0
         binary_array[min(y1, y2):max(y1, y2)+1, min(x1, x2):max(x1, x2)+1] = \
                     1 - binary_array[min(y1, y2):max(y1, y2)+1, min(x1, x2):max(x1, x2)+1]
@@ -294,7 +294,7 @@ def troubleshooting(config):
         sys.exit('ATTENTION: Cannot perform both single and joint inversion at the same time.')
 
     if not SI and not JI:
-        sys.exit('ATTENTION: Didn´t you forget something? Both inversion types are still set as false.')
+        sys.exit('ATTENTION: DidnÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â´t you forget something? Both inversion types are still set as false.')
         
     if JI and config['PSO_spec']['comp_mode']['iter_test']['use']:
         sys.exit('ATTENTION: Iteration test only possible for a single signal T1, T2, or T2S.')
@@ -430,9 +430,9 @@ def compute_gauss_full(x, sigma, mean, scale):
         x: np.array (1D)
             evaluation position (system grid)
         sigma: np.array
-            standard deviation / width (σ)
+            standard deviation / width (ÃƒÆ’Ã‚ÂÃƒâ€ Ã¢â‚¬â„¢)
         mean: np.array
-            center of the Gaussian (μ)
+            center of the Gaussian (ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â¼)
         scale: np.array
             scaling factor representing the integral of the Gaussian
             
